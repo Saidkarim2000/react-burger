@@ -36,6 +36,7 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: ['./vitest-setup.ts'],
+    include: ['src/**/*.{test,spec}.{ts,tsx}'],
   },
   server: {
     host: '127.0.0.1',

@@ -1,5 +1,5 @@
 import { CloseIcon } from '@krgaa/react-developer-burger-ui-components';
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { createPortal } from 'react-dom';
 
 import ModalOverlay from '../modal-overlay/modal-overlay';
@@ -13,7 +13,7 @@ type ModalProps = {
 };
 
 function Modal({ children, header, onClose }: ModalProps): React.JSX.Element | null {
-  useEffect(() => {
+  useLayoutEffect(() => {
     function handleEscapeKey(event: KeyboardEvent): void {
       if (event.key === 'Escape') {
         onClose();
@@ -40,7 +40,14 @@ function Modal({ children, header, onClose }: ModalProps): React.JSX.Element | n
       <div className={styles.modal}>
         <div className={styles.modal_header}>
           <h1>{header}</h1>
-          <CloseIcon type="primary" className={styles.close_btn} onClick={onClose} />
+          <button
+            type="button"
+            aria-label="Закрыть окно"
+            className={styles.close_btn}
+            onClick={onClose}
+          >
+            <CloseIcon type="primary" />
+          </button>
         </div>
         {children}
       </div>
