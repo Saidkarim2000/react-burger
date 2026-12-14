@@ -36,7 +36,7 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-test('example', async ({ page }) => {
+test('на главной странице отображается конструктор бургера', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByText('Соберите бургер')).toBeVisible();
 });
@@ -82,7 +82,9 @@ test('перетаскивание булки добавляет обе поло
   await expect(page.getByText(`${bunName} (низ)`, { exact: true })).toBeVisible();
   await expect(orderButton).toBeEnabled();
 });
-test('гость переходит на страницу входа без отправки заказа', async ({ page }) => {
+test('гость после авторизации возвращается к собранному бургеру без отправки заказа', async ({
+  page,
+}) => {
   const orderRequests: string[] = [];
 
   await page.route('**/api/orders', async (route) => {
