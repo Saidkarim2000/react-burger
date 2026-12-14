@@ -7,12 +7,6 @@
   margin: 120px auto 40px;
 }
 
-.actions {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-}
-
 .sidebar {
   flex-shrink: 0;
   width: 320px;
@@ -48,12 +42,4 @@
 .content {
   flex: 1;
   min-width: 0;
-}
-
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  width: 480px;
-  max-width: 100%;
 }
