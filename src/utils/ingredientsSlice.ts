@@ -7,7 +7,7 @@ type TIngredientsState = {
   selectedIngredient: TIngredient | null;
 };
 
-const initialState: TIngredientsState = {
+export const initialState: TIngredientsState = {
   selectedIngredient: null,
 };
 

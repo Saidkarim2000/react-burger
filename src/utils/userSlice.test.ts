@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { burgerIngredientsApi } from './api/api';
-import userSlice, { setIsAuthChecked, setUser } from './userSlice';
+import userSlice, { initialState, setIsAuthChecked, setUser } from './userSlice';
 
 import type { TUser } from './api/api';
 import type { UnknownAction } from '@reduxjs/toolkit';
@@ -11,11 +11,6 @@ const reducer = userSlice.reducer;
 const user: TUser = {
   email: 'karim@example.com',
   name: 'Карим',
-};
-
-const initialState = {
-  user: null,
-  isAuthChecked: false,
 };
 
 type TUserEndpoint = 'login' | 'register' | 'getUser' | 'updateUser' | 'logout';

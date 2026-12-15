@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import ingredientsSlice, {
   clearSelectedIngredient,
+  initialState,
   selectIngredient,
 } from './ingredientsSlice';
 
@@ -28,11 +29,11 @@ describe('Редьюсер выбранного ингредиента', () => {
   it('возвращает начальное состояние без выбранного ингредиента', () => {
     const result = reducer(undefined, { type: '@@INIT' });
 
-    expect(result).toEqual({ selectedIngredient: null });
+    expect(result).toEqual(initialState);
   });
 
   it('сохраняет выбранный ингредиент', () => {
-    const result = reducer({ selectedIngredient: null }, selectIngredient(ingredient));
+    const result = reducer(initialState, selectIngredient(ingredient));
 
     expect(result).toEqual({ selectedIngredient: ingredient });
   });
@@ -43,6 +44,6 @@ describe('Редьюсер выбранного ингредиента', () => {
       clearSelectedIngredient()
     );
 
-    expect(result).toEqual({ selectedIngredient: null });
+    expect(result).toEqual(initialState);
   });
 });

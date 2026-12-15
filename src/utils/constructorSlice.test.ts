@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import burgerConstructorSlice from './constructorSlice';
+import burgerConstructorSlice, { initialState } from './constructorSlice';
 
 import type { TIngredient } from './types';
 
@@ -36,13 +36,11 @@ const selectedBun = { ...bun, uuid: 'bun-1' };
 
 describe('Редьюсер конструктора бургера', () => {
   it('возвращает пустой конструктор при инициализации', () => {
-    const state = burgerConstructorSlice.reducer(undefined, { type: '@@INIT' });
+    const state = reducer(undefined, { type: '@@INIT' });
 
-    expect(state).toEqual({
-      bun: null,
-      ingredients: [],
-    });
+    expect(state).toEqual(initialState);
   });
+
   it('заменяет выбранную булку и сохраняет начинки', () => {
     const startState = { bun: selectedBun, ingredients: [firstFilling] };
     const newBun = { ...bun, _id: 'another-bun-id', name: 'Другая булка' };
@@ -57,7 +55,7 @@ describe('Редьюсер конструктора бургера', () => {
   });
 
   it('добавляет две порции одной начинки с разными uuid', () => {
-    const startState = { bun: selectedBun, ingredients: [] };
+    const startState = { ...initialState, bun: selectedBun };
     const firstAction = addIngredient(filling);
     const secondAction = addIngredient(filling);
 
@@ -139,7 +137,7 @@ describe('Редьюсер конструктора бургера', () => {
       })
     );
 
-    expect(result).toEqual({ bun: null, ingredients: [] });
+    expect(result).toEqual(initialState);
   });
 
   it('сохраняет булку и начинку, добавленные во время оформления заказа', () => {
