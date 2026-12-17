@@ -16,6 +16,9 @@
 }
 
 .close_btn {
+  padding: 0;
+  background: transparent;
+  border: 0;
   cursor: pointer;
   transition: opacity 0.2s ease;
 }

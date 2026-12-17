@@ -5,7 +5,13 @@ type ModalOverlayProps = {
 };
 
 function ModalOverlay({ onClose }: ModalOverlayProps): React.JSX.Element {
-  return <div className={styles.modal_overlay} onClick={onClose} />;
+  return (
+    <div
+      className={styles.modal_overlay}
+      data-testid="modal-overlay"
+      onClick={onClose}
+    />
+  );
 }
 
 export default ModalOverlay;

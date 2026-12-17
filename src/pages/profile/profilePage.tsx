@@ -5,7 +5,7 @@ import { useState } from 'react';
 
 import { useAppSelector } from '@utils/hook';
 
-import styles from './profile.module.css';
+import styles from './profilePage.module.css';
 
 export default function ProfilePage(): React.JSX.Element {
   const user = useAppSelector(selectUser);

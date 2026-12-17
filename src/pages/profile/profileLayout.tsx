@@ -2,7 +2,7 @@ import { burgerIngredientsApi, useLogoutMutation } from '@/utils/api/api';
 import { useAppDispatch } from '@/utils/hook';
 import { NavLink, Outlet } from 'react-router-dom';
 
-import styles from './profile.module.css';
+import styles from './profileLayout.module.css';
 
 export default function ProfileLayout(): React.JSX.Element {
   const dispatch = useAppDispatch();

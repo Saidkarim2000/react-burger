@@ -16,9 +16,12 @@ import { useLazyGetUserQuery } from '@/utils/api/api';
 import { useAppDispatch } from '@/utils/hook';
 import { setIsAuthChecked, setUser } from '@/utils/userSlice';
 import { useEffect } from 'react';
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, createHashRouter, RouterProvider } from 'react-router-dom';
 
-const router = createBrowserRouter([
+const createRouter =
+  import.meta.env.BASE_URL === '/react-burger/' ? createHashRouter : createBrowserRouter;
+
+const router = createRouter([
   {
     path: '/',
     element: <Layout />,
